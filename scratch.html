@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ransom Hatzenbuhler | Hockey Scratch Page</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="scratch.css" />
+</head>
+<body>
+  <div class="page-wrap">
+    <div class="hero-block" id="top">
+      <h1>Why I Love Hockey</h1>
+      <p class="hero-text">
+        Hockey is one of the most intense and disciplined sports I have been around. 
+        It combines speed, skill, and teamwork while incorporating having to make decisions in a fraction of a second. 
+        As a player and a referee I’ve learned to keep my composure, take accountability, and to perform under pressure. 
+      </p>
+      <div class="button-row">
+        <a class="page-button" href="#tableau-section">Jump to Tableau</a>
+        <a class="page-button alt-button" href="app.html">Open Hockey App</a>
+        <a class="page-button alt-button" href="index.html">Back to Professional Site</a>
+      </div>
+    </div>
+
+    <div class="content-grid">
+      <div class="info-card">
+        <h2>What makes hockey great</h2>
+        <p>
+          Hockey combines physical toughness with strategic gameplay. Players need to think quickly while balancing the demands of the sport.
+        </p>
+        <ol>
+          <li>Skills that matter most
+            <ul>
+              <li>Skating speed and edge control</li>
+              <li>Puck handling under pressure</li>
+              <li>Shooting accuracy</li>
+              <li>Passing</li>
+            </ul>
+          </li>
+          <li>My favorite parts of the sport
+            <ul>
+              <li>Making lifelong friends</li>
+              <li>A great source of cardio</li>
+              <li>Working as a team on a shared goal</li>
+            </ul>
+          </li>
+          <li>Hockey builds discipline</li>
+        </ol>
+      </div>
+
+      <div class="image-card">
+        <img src="images/Sport-Hockey-Simple-hockey-field-Template.png" alt="Ice hockey rink illustration" class="hero-image" />
+      </div>
+    </div>
+
+    <div class="wide-card">
+      <h2>Favorite hockey quote</h2>
+      <p class="quote-text">“A good hockey player plays where the puck is. A great hockey player plays where the puck is going to be.” — Wayne Gretzky</p>
+      <p>
+        One reason I respect hockey is that it rewards both personal effort and team sacrifice. Success depends on doing your own job while making everyone around you better.
+      </p>
+    </div>
+
+    <div class="video-card">
+      <h2>Hockey video</h2>
+      <div class="video-wrap">
+        <iframe width="1008" height="767" src="https://www.youtube.com/embed/tdmyoMe4iHM" title="Miracle Speech - You were born for this - Herb Brooks, Movie: Miracle" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+    </div>
+
+    <div class="tableau-card" id="tableau-section">
+      <h2>Visualization of Where Hockey Players are from</h2>
+      <p>
+        This live Tableau dashboard is public and interactive. It focuses on hockey-related data and satisfies the Tableau requirement for the page.
+      </p>
+      <div class='tableauPlaceholder' id='viz1745200000012' style='position: relative'>
+        <noscript>
+          <a href='#'><img alt='Hockey Tableau visualization' src='https://public.tableau.com/static/images/Ho/HockeyPlayerStats/HockeyPlayerStatsBasedonPointsandLocation/1_rss.png' style='border: none' /></a>
+        </noscript>
+        <object class='tableauViz' style='display:none;'>
+          <param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' />
+          <param name='embed_code_version' value='3' />
+          <param name='site_root' value='' />
+          <param name='name' value='HockeyPlayerStats/HockeyPlayerStatsBasedonPointsandLocation' />
+          <param name='tabs' value='no' />
+          <param name='toolbar' value='yes' />
+          <param name='static_image' value='https://public.tableau.com/static/images/Ho/HockeyPlayerStats/HockeyPlayerStatsBasedonPointsandLocation/1.png' />
+          <param name='animate_transition' value='yes' />
+          <param name='display_static_image' value='yes' />
+          <param name='display_spinner' value='yes' />
+          <param name='display_overlay' value='yes' />
+          <param name='display_count' value='yes' />
+          <param name='language' value='en-US' />
+        </object>
+      </div>
+    </div>
+
+    <div class="nav-card">
+      <h2>Navigation</h2>
+      <div class="button-row">
+        <a class="page-button" href="index.html">Professional Home</a>
+        <a class="page-button alt-button" href="resume.html">Résumé Page</a>
+        <a class="page-button alt-button" href="app.html">Hockey App</a>
+        <a class="page-button" href="#top">Back to Top</a>
+      </div>
+    </div>
+  </div>
+
+  <script type='text/javascript'>
+    const divElement = document.getElementById('viz1745200000012');
+    const vizElement = divElement.getElementsByTagName('object')[0];
+    vizElement.style.width = '100%';
+    vizElement.style.height = '800px';
+    const scriptElement = document.createElement('script');
+    scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+    vizElement.parentNode.insertBefore(scriptElement, vizElement);
+  </script>
+</body>
+</html>

@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ransom Hatzenbuhler | Hockey Stat Tracker</title>
+  <style>
+    :root {
+      --navy: #0d1b2a;
+      --blue: #1b4d7a;
+      --ice: #eaf4ff;
+      --accent: #7bd1ff;
+      --text: #102235;
+      --white: #ffffff;
+      --border: #cfe1ee;
+      --success: #1f8f5f;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: linear-gradient(180deg, #f5fbff 0%, #e7f0f8 100%);
+      color: var(--text);
+    }
+
+    .app-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 18px 40px;
+    }
+
+    .hero,
+    .panel,
+    .table-panel,
+    .results-panel {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: 0 18px 48px rgba(13, 27, 42, 0.09);
+    }
+
+    .hero {
+      padding: 32px;
+      margin-bottom: 24px;
+      background: linear-gradient(135deg, #0d1b2a 0%, #163657 100%);
+      color: var(--white);
+    }
+
+    .tag {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.12);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 760px;
+      color: #ddedf9;
+      line-height: 1.7;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .panel, .results-panel, .table-panel { padding: 24px; }
+
+    .panel h2, .results-panel h2, .table-panel h2 {
+      margin-top: 0;
+      margin-bottom: 14px;
+      font-size: 1.45rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid #bfd2e1;
+      background: #fbfdff;
+      font: inherit;
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    button, .nav-link {
+      border: none;
+      border-radius: 999px;
+      padding: 12px 18px;
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .primary-btn {
+      background: var(--blue);
+      color: var(--white);
+    }
+
+    .secondary-btn, .nav-link {
+      background: transparent;
+      color: var(--blue);
+      border: 1px solid #bfd2e1;
+    }
+
+    .stat-cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .stat-card {
+      border-radius: 18px;
+      background: #f6fbff;
+      border: 1px solid var(--border);
+      padding: 16px;
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      color: #5b7287;
+      margin-bottom: 8px;
+    }
+
+    .stat-value {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px 10px;
+      border-bottom: 1px solid #e4eef5;
+    }
+
+    th {
+      color: #4e677c;
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .message {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: #f1f9f4;
+      border: 1px solid #cfead9;
+      color: var(--success);
+      font-weight: 600;
+    }
+
+    .summary-text {
+      line-height: 1.8;
+      color: #32475a;
+    }
+
+    .comparison-bar {
+      height: 12px;
+      width: 100%;
+      border-radius: 999px;
+      background: #e8f1f8;
+      overflow: hidden;
+    }
+
+    .comparison-fill {
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #1b4d7a, #7bd1ff);
+      width: 0;
+      transition: width 0.4s ease;
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .form-grid,
+      .stat-cards {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <section class="hero">
+      <h1>Hockey Goals & Assists Tracker</h1>
+      <p>
+        Enter your own season stats, track games played, and compare your current pace to well-known NHL players.
+        This app stores your entries in the browser so you can keep adding games as you go.
+      </p>
+      <div class="button-row">
+        <a class="nav-link" href="scratch.html">Back to Scratch Page</a>
+        <a class="nav-link" href="index.html">Back to Home</a>
+      </div>
+    </section>
+
+    <div class="layout">
+      <section class="panel">
+        <h2>Add a game</h2>
+        <div class="form-grid">
+          <div class="field">
+            <label for="opponent">Opponent</label>
+            <input id="opponent" type="text" placeholder="Example: Utah Mammoth" />
+          </div>
+          <div class="field">
+            <label for="gameDate">Date</label>
+            <input id="gameDate" type="date" />
+          </div>
+          <div class="field">
+            <label for="goals">Goals</label>
+            <input id="goals" type="number" min="0" value="0" />
+          </div>
+          <div class="field">
+            <label for="assists">Assists</label>
+            <input id="assists" type="number" min="0" value="0" />
+          </div>
+        </div>
+        <div class="button-row">
+          <button class="primary-btn" id="addGameBtn">Add Game</button>
+          <button class="secondary-btn" id="clearBtn" type="button">Clear All Games</button>
+        </div>
+        <div id="messageBox" class="message" style="display:none;"></div>
+      </section>
+
+      <section class="results-panel">
+        <h2>Your season summary</h2>
+        <div class="stat-cards">
+          <div class="stat-card">
+            <div class="stat-label">Games Played</div>
+            <div class="stat-value" id="gamesPlayed">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Total Goals</div>
+            <div class="stat-value" id="totalGoals">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Total Assists</div>
+            <div class="stat-value" id="totalAssists">0</div>
+          </div>
+        </div>
+
+        <div class="stat-cards">
+          <div class="stat-card">
+            <div class="stat-label">Points</div>
+            <div class="stat-value" id="totalPoints">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Goals / Game</div>
+            <div class="stat-value" id="gpg">0.00</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Assists / Game</div>
+            <div class="stat-value" id="apg">0.00</div>
+          </div>
+        </div>
+
+        <div style="margin-top: 22px;">
+          <div class="field">
+            <label for="playerSelect">Compare to a pro</label>
+            <select id="playerSelect">
+              <option value="ovechkin">Alex Ovechkin</option>
+              <option value="crosby">Sidney Crosby</option>
+              <option value="mcdavid">Connor McDavid</option>
+            </select>
+          </div>
+          <div class="summary-text" id="comparisonText" style="margin-top: 14px;"></div>
+          <div style="margin-top: 12px;">
+            <div style="font-weight:700; margin-bottom:8px;">Your point pace compared to selected player</div>
+            <div class="comparison-bar"><div class="comparison-fill" id="comparisonFill"></div></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="table-panel">
+      <h2>Game log</h2>
+      <p class="summary-text">Each row stores one game. The totals and comparison update automatically.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Opponent</th>
+              <th>Goals</th>
+              <th>Assists</th>
+              <th>Points</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="gameTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const pros = {
+      ovechkin: { name: 'Alex Ovechkin', goals: 929, assists: 758, points: 1687 },
+      crosby: { name: 'Sidney Crosby', goals: 653, assists: 1103, points: 1756 },
+      mcdavid: { name: 'Connor McDavid', goals: 409, assists: 811, points: 1220 }
+    };
+
+    const storageKey = 'ransom-hockey-app-games';
+    let games = JSON.parse(localStorage.getItem(storageKey)) || [];
+
+    const opponentInput = document.getElementById('opponent');
+    const gameDateInput = document.getElementById('gameDate');
+    const goalsInput = document.getElementById('goals');
+    const assistsInput = document.getElementById('assists');
+    const addGameBtn = document.getElementById('addGameBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const playerSelect = document.getElementById('playerSelect');
+    const gameTableBody = document.getElementById('gameTableBody');
+    const messageBox = document.getElementById('messageBox');
+
+    function saveGames() {
+      localStorage.setItem(storageKey, JSON.stringify(games));
+    }
+
+    function showMessage(text) {
+      messageBox.textContent = text;
+      messageBox.style.display = 'block';
+      setTimeout(() => {
+        messageBox.style.display = 'none';
+      }, 2400);
+    }
+
+    function renderTable() {
+      gameTableBody.innerHTML = '';
+
+      if (games.length === 0) {
+        gameTableBody.innerHTML = '<tr><td colspan="6">No games added yet. Start by entering your first game above.</td></tr>';
+        return;
+      }
+
+      games.forEach((game, index) => {
+        const row = document.createElement('tr');
+        const points = Number(game.goals) + Number(game.assists);
+        row.innerHTML = `
+          <td>${game.date || '—'}</td>
+          <td>${game.opponent || 'Unknown opponent'}</td>
+          <td>${game.goals}</td>
+          <td>${game.assists}</td>
+          <td>${points}</td>
+          <td><button class="secondary-btn" data-index="${index}">Delete</button></td>
+        `;
+        gameTableBody.appendChild(row);
+      });
+
+      gameTableBody.querySelectorAll('button[data-index]').forEach((button) => {
+        button.addEventListener('click', () => {
+          const index = Number(button.getAttribute('data-index'));
+          games.splice(index, 1);
+          saveGames();
+          updateUI();
+        });
+      });
+    }
+
+    function updateSummary() {
+      const totalGoals = games.reduce((sum, game) => sum + Number(game.goals), 0);
+      const totalAssists = games.reduce((sum, game) => sum + Number(game.assists), 0);
+      const gamesPlayed = games.length;
+      const totalPoints = totalGoals + totalAssists;
+      const gpg = gamesPlayed ? (totalGoals / gamesPlayed).toFixed(2) : '0.00';
+      const apg = gamesPlayed ? (totalAssists / gamesPlayed).toFixed(2) : '0.00';
+      const ppg = gamesPlayed ? totalPoints / gamesPlayed : 0;
+
+      document.getElementById('gamesPlayed').textContent = gamesPlayed;
+      document.getElementById('totalGoals').textContent = totalGoals;
+      document.getElementById('totalAssists').textContent = totalAssists;
+      document.getElementById('totalPoints').textContent = totalPoints;
+      document.getElementById('gpg').textContent = gpg;
+      document.getElementById('apg').textContent = apg;
+
+      const selected = pros[playerSelect.value];
+      const proCareerGamesEstimate = {
+        ovechkin: 1484,
+        crosby: 1412,
+        mcdavid: 794
+      }[playerSelect.value];
+      const proPPG = selected.points / proCareerGamesEstimate;
+      const comparisonPercent = proPPG > 0 ? Math.min((ppg / proPPG) * 100, 100) : 0;
+      document.getElementById('comparisonFill').style.width = `${comparisonPercent}%`;
+
+      const comparisonText = document.getElementById('comparisonText');
+      if (gamesPlayed === 0) {
+        comparisonText.innerHTML = `Add games to compare your production to <strong>${selected.name}</strong>.`;
+      } else {
+        comparisonText.innerHTML = `
+          You currently have <strong>${totalGoals}</strong> goals, <strong>${totalAssists}</strong> assists, and <strong>${totalPoints}</strong> total points in <strong>${gamesPlayed}</strong> game(s).<br>
+          That gives you a scoring pace of <strong>${ppg.toFixed(2)}</strong> points per game.<br>
+          For comparison, <strong>${selected.name}</strong> has <strong>${selected.goals}</strong> career goals, <strong>${selected.assists}</strong> career assists, and <strong>${selected.points}</strong> career points.
+        `;
+      }
+    }
+
+    function updateUI() {
+      renderTable();
+      updateSummary();
+    }
+
+    addGameBtn.addEventListener('click', () => {
+      const newGame = {
+        opponent: opponentInput.value.trim(),
+        date: gameDateInput.value,
+        goals: Math.max(0, Number(goalsInput.value || 0)),
+        assists: Math.max(0, Number(assistsInput.value || 0))
+      };
+
+      if (!newGame.opponent) {
+        showMessage('Please enter an opponent before adding the game.');
+        return;
+      }
+
+      games.unshift(newGame);
+      saveGames();
+      updateUI();
+
+      opponentInput.value = '';
+      gameDateInput.value = '';
+      goalsInput.value = 0;
+      assistsInput.value = 0;
+      showMessage('Game added successfully.');
+    });
+
+    clearBtn.addEventListener('click', () => {
+      const confirmed = window.confirm('Clear all saved games?');
+      if (!confirmed) return;
+      games = [];
+      saveGames();
+      updateUI();
+      showMessage('All games cleared.');
+    });
+
+    playerSelect.addEventListener('change', updateSummary);
+
+    updateUI();
+  </script>
+</body>
+</html>
